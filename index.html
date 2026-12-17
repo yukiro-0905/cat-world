@@ -22,7 +22,7 @@ nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.2rem .8rem;margin:0;padd
 nav a{color:var(--text);text-decoration:underline;text-underline-offset:4px;padding:.3rem .2rem;display:inline-block}
 .tools{display:flex;gap:.4rem;flex-wrap:wrap}
 button,select,input,textarea{font:inherit;color:var(--text)}
-.btn{background:var(--surface);border:2px solid var(--accent);border-radius:10px;padding:.45rem .8rem;cursor:pointer;min-height:44px}
+.btn{background:var(--surface);border:2px solid var(--accent);border-radius:10px;padding:.45rem .8rem;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem}
 .btn.primary{background:var(--accent);color:var(--accent-text);font-weight:700}
 .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-text)}
 main{max-width:1050px;margin:auto;padding:1rem;touch-action:pan-y;position:relative;z-index:1}
@@ -38,7 +38,8 @@ section{margin:2.2rem 0}
 .card .em{font-size:2.2rem}
 .card p{margin:.3rem 0;color:var(--muted)}
 .tag{display:inline-block;border:1px solid var(--border);border-radius:99px;padding:0 .6rem;font-size:.85rem;margin-right:.3rem}
-.video-box{position:relative;width:100%;aspect-ratio:16 / 9;border-radius:20px;overflow:hidden;border:2px solid var(--border);background:var(--surface)}
+.phone-link{font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.video-box{position:relative;width:100%;aspect-ratio:16 / 9;border-radius:20px;overflow:hidden;border:2px solid var(--border);background:#000}
 .video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 form{display:grid;gap:.8rem;max-width:560px}
 label{font-weight:600;display:block;margin-bottom:.2rem}
@@ -70,7 +71,13 @@ nav a[aria-current="page"]{font-weight:800;color:var(--accent)}
  <div class="bar">
   <a class="brand" href="#top">🐱 Муур ертөнц</a>
   <nav aria-label="Үндсэн цэс"><ul>
-   <li><a href="#cafe">Муурын кафе</a></li><li><a href="#vet">Мал эмнэлэг</a></li><li><a href="#care">Арчилгаа</a></li><li><a href="#breeds">Үүлдэр</a></li><li><a href="#video">Видео</a></li><li><a href="#book">Цаг захиалга</a></li>
+   <li><a href="#cafe">Муурын кафе</a></li>
+   <li><a href="#vet">Мал эмнэлэг</a></li>
+   <li><a href="#care">Арчилгаа</a></li>
+   <li><a href="#breeds">Үүлдэр</a></li>
+   <li><a href="#video">Видео</a></li>
+   <li><a href="#contacts">Утас &amp; Хуудас</a></li>
+   <li><a href="#book">Цаг захиалга</a></li>
   </ul></nav>
   <div class="tools" role="group" aria-label="Хүртээмжийн тохиргоо">
    <button class="btn" id="fMinus" type="button" aria-label="Үсгийг жижигрүүлэх">A−</button>
@@ -84,8 +91,8 @@ nav a[aria-current="page"]{font-weight:800;color:var(--accent)}
 <div id="top" class="hero slide active">
  <div class="big" role="img" aria-label="Муурын нүүр">😺</div>
  <h1>Муур ертөнцөд тавтай морил</h1>
- <p class="lead">Муурын кафе, мал эмнэлэг, арчилгааны зөвлөгөө, дэлхийн алдартай үүлдрүүд болон видеог нэг дороос үзээрэй.</p>
- <a class="btn primary" href="#book" style="text-decoration:none;display:inline-block;padding-top:.6rem">Цаг захиалах</a>
+ <p class="lead">Муурын кафе, мал эмнэлэг, арчилгааны зөвлөгөө, үүлдрүүд, видео, утасны дугаар болон цаг захиалгыг нэг дороос үзээрэй.</p>
+ <a class="btn primary" href="#book" style="padding-top:.6rem">Цаг захиалах</a>
 </div>
 
 <section id="cafe" class="slide" aria-labelledby="cafeH">
@@ -129,9 +136,38 @@ nav a[aria-current="page"]{font-weight:800;color:var(--accent)}
 
 <section id="video" class="slide" aria-labelledby="vidH">
  <h2 id="vidH">🎬 Муурын видео</h2>
- <p>Хуудас доторх тоглуулагчаар хөгжилтэй, хөөрхөн муурнуудын бичлэгийг шууд үзээрэй.</p>
+ <p>Хуудас доторх тоглуулагчаар хөөрхөн зулзаган муурнуудын бичлэгийг шууд үзээрэй.</p>
  <div class="video-box">
-  <iframe src="https://www.youtube.com/embed/paWE-GvDO1c" title="20 Minutes Of The Funniest Cats On The Internet" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/y0sF5xhGreA"
+    title="20 Minutes of Adorable Kittens"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+ </div>
+</section>
+
+<section id="contacts" class="slide" aria-labelledby="conH">
+ <h2 id="conH">📞 Утасны дугаар &amp; Тусгай хуудсууд</h2>
+ <p>Холбогдох 2 газрын утасны дугаар болон дэлгэрэнгүй хэсгийн хуудсууд:</p>
+ <div class="grid">
+  <article class="card">
+   <div class="em" aria-hidden="true">☕</div>
+   <span class="tag">Хуудас 1 · Кафе</span>
+   <h3>Муурын кафе · Холбоо барих</h3>
+   <p>Цагийн хуваарь: Өдөр бүр 10:00 – 21:00</p>
+   <p>Утас: <a class="phone-link" href="tel:+97677112233">+976 7711-2233</a></p>
+   <p style="margin-top:.6rem"><a class="btn" href="#cafe">Кафе хуудас руу</a></p>
+  </article>
+  <article class="card">
+   <div class="em" aria-hidden="true">🩺</div>
+   <span class="tag">Хуудас 2 · Эмнэлэг</span>
+   <h3>Мал эмнэлэг · Яаралтай холбоо</h3>
+   <p>Үзлэг, вакцин, зөвлөгөө: 09:00 – 20:00</p>
+   <p>Утас: <a class="phone-link" href="tel:+97677445566">+976 7744-5566</a></p>
+   <p style="margin-top:.6rem"><a class="btn" href="#vet">Эмнэлгийн хуудас руу</a></p>
+  </article>
  </div>
 </section>
 
@@ -153,7 +189,7 @@ nav a[aria-current="page"]{font-weight:800;color:var(--accent)}
 
 <div class="pager" role="group" aria-label="Слайд солих">
  <button class="btn" type="button" id="prev">← Өмнөх</button>
- <span id="pgInfo" aria-live="polite">1 / 7</span><span class="tag">Шудрах эсвэл ← → товч</span>
+ <span id="pgInfo" aria-live="polite">1 / 8</span><span class="tag">Шудрах эсвэл ← → товч</span>
  <button class="btn primary" type="button" id="next">Дараах →</button>
 </div>
 </main>
@@ -165,7 +201,7 @@ var root = document.documentElement;
 function $(i){ return document.getElementById(i); }
 
 // Slides
-var ids = ["top","cafe","vet","care","breeds","video","book"];
+var ids = ["top","cafe","vet","care","breeds","video","contacts","book"];
 var cur = 0, first = true;
 function show(){
   var hash = location.hash ? location.hash.slice(1) : "";
