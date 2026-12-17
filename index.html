@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Муур ертөнц · Cat World</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
-[hidden]{display:none!important}
 :root{--bg:#fff1f5;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23f4a58a' opacity='.38' transform='rotate(-20 40 44)'%3E%3Cellipse cx='40' cy='50' rx='12' ry='10'/%3E%3Ccircle cx='24' cy='34' r='5.5'/%3E%3Ccircle cx='36' cy='25' r='5.5'/%3E%3Ccircle cx='49' cy='25' r='5.5'/%3E%3Ccircle cx='59' cy='34' r='5.5'/%3E%3C/g%3E%3Cg fill='%23f4a58a' opacity='.38' transform='rotate(25 120 124)'%3E%3Cellipse cx='120' cy='130' rx='12' ry='10'/%3E%3Ccircle cx='104' cy='114' r='5.5'/%3E%3Ccircle cx='116' cy='105' r='5.5'/%3E%3Ccircle cx='129' cy='105' r='5.5'/%3E%3Ccircle cx='139' cy='114' r='5.5'/%3E%3C/g%3E%3Cpath fill='%23f08aa8' opacity='.4' d='M120 50c-9-8-18-1-14 6 3 5 14 12 14 12s11-7 14-12c4-7-5-14-14-6z'/%3E%3C/svg%3E");--surface:#ffffff;--text:#2b2118;--muted:#5d4a3a;--accent:#c4501b;--accent-text:#fff;--border:#e6d3c1;--focus:#0b57d0;--fs:1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23ff9a62' opacity='.16' transform='rotate(-20 40 44)'%3E%3Cellipse cx='40' cy='50' rx='12' ry='10'/%3E%3Ccircle cx='24' cy='34' r='5.5'/%3E%3Ccircle cx='36' cy='25' r='5.5'/%3E%3Ccircle cx='49' cy='25' r='5.5'/%3E%3Ccircle cx='59' cy='34' r='5.5'/%3E%3C/g%3E%3Cg fill='%23ff9a62' opacity='.16' transform='rotate(25 120 124)'%3E%3Cellipse cx='120' cy='130' rx='12' ry='10'/%3E%3Ccircle cx='104' cy='114' r='5.5'/%3E%3Ccircle cx='116' cy='105' r='5.5'/%3E%3Ccircle cx='129' cy='105' r='5.5'/%3E%3Ccircle cx='139' cy='114' r='5.5'/%3E%3C/g%3E%3C/svg%3E");--bg:#1b1511;--surface:#262019;--text:#f6ebe0;--muted:#d3c0ae;--accent:#ff9a62;--accent-text:#1b1511;--border:#4a3d31;--focus:#8ab4ff}}
 :root[data-theme="dark"]{--pat:none;--bg:#1b1511;--surface:#262019;--text:#f6ebe0;--muted:#d3c0ae;--accent:#ff9a62;--accent-text:#1b1511;--border:#4a3d31;--focus:#8ab4ff}
@@ -135,13 +133,7 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem}
 <section id="book" class="slide" aria-labelledby="bkH">
  <h2 id="bkH">📅 Цаг захиалга</h2>
  <p id="roleBox">Эрхийн төрөл: <span class="role" id="roleTag">Уншиж байна…</span></p>
- <form id="authForm" aria-label="Нэвтрэх">
-  <div><label for="em">Имэйл</label><input id="em" type="email" required autocomplete="email"></div>
-  <div><label for="pw">Нууц үг (6+ тэмдэгт)</label><input id="pw" type="password" minlength="6" required autocomplete="current-password"></div>
-  <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn primary" type="submit" id="login">Нэвтрэх</button><button class="btn" type="button" id="signup">Бүртгүүлэх</button></div>
- </form>
- <p id="who" hidden><span id="whoTxt"></span> <button class="btn" type="button" id="logout">Гарах</button></p>
- <form id="bookForm" aria-describedby="status" hidden>
+ <form id="bookForm" aria-describedby="status">
   <div><label for="name">Нэр</label><input id="name" required autocomplete="name"></div>
   <div><label for="kind">Үйлчилгээ</label>
    <select id="kind"><option>Муурын кафе</option><option>Мал эмнэлэг: үзлэг</option><option>Мал эмнэлэг: вакцин</option></select></div>
@@ -205,3 +197,54 @@ $("fMinus").onclick=function(){fs=Math.max(.85,fs-.15);root.style.setProperty("-
 $("hc").onclick=function(){var on=root.getAttribute("data-contrast")!=="high";
  if(on)root.setAttribute("data-contrast","high");else root.removeAttribute("data-contrast");
  this.setAttribute("aria-pressed",on)};
+$("tts").onclick=function(){var s=window.speechSynthesis;if(!s)return;
+ if(s.speaking){s.cancel();this.setAttribute("aria-pressed","false");return}
+ var u=new SpeechSynthesisUtterance($("main").innerText.slice(0,4000));u.lang="mn-MN";
+ var b=this;u.onend=function(){b.setAttribute("aria-pressed","false")};
+ b.setAttribute("aria-pressed","true");s.speak(u)};
+// Database + roles
+var db=null,uid=null,isAdmin=false,unsub=null;
+var st=$("status"),rows=$("rows");
+function say(t){st.textContent=t}
+function render(docs){
+ rows.textContent="";
+ if(!docs.length){var r=rows.insertRow(),c=r.insertCell();c.colSpan=5;c.textContent="Захиалга алга.";return}
+ docs.forEach(function(d){var v=d.data(),r=rows.insertRow();
+  [v.name,v.kind,v.when,v.note||""].forEach(function(x){r.insertCell().textContent=x});
+  var c=r.insertCell();
+  if(isAdmin){var b=document.createElement("button");b.className="btn";b.textContent="Устгах";
+   b.setAttribute("aria-label",v.name+" захиалгыг устгах");
+   b.onclick=function(){db.doc("bookings/"+d.id).delete().then(function(){say("Устгагдлаа.")},function(){say("Устгаж чадсангүй.")})};
+   c.appendChild(b)}else c.textContent="—"});
+}
+function listen(){
+ if(unsub)unsub();
+ var q=db.collection("bookings");
+ if(!isAdmin)q=q.where("uid","==",uid);
+ $("actH").hidden=!isAdmin&&false;
+ var timer=setTimeout(function(){say("Өгөгдлийн сан удаан хариулж байна…")},10000);
+ unsub=q.onSnapshot(function(s){clearTimeout(timer);render(s.docs)},function(){clearTimeout(timer);say("Өгөгдөл унших алдаа гарлаа.")});
+}
+$("bookForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!db){say("Өгөгдлийн сан холбогдоогүй байна. Claude-ийн хуудсаар нэвтэрч орно уу.");return}
+ var rec={uid:uid,name:$("name").value.trim(),kind:$("kind").value,when:$("when").value,note:$("note").value.trim(),ts:Date.now()};
+ $("send").disabled=true;
+ db.collection("bookings").add(rec).then(function(){say("Захиалга амжилттай хадгалагдлаа. Баярлалаа!");$("note").value=""},
+  function(){say("Хадгалж чадсангүй. Таны эрх захиалга бичих боломжгүй байж магадгүй.")})
+ .then(function(){$("send").disabled=false});
+});
+(async function init(){
+ $("roleTag").textContent="Зочин (USER 2)";
+ render([]);
+ try{
+  var user=await claude.use("user");db=await claude.use("db");
+  if(user){uid=await user.id();isAdmin=await user.canEdit()}
+  $("roleTag").textContent=isAdmin?"Админ (USER 1)":"Хэрэглэгч (USER 2)";
+  if(db&&uid)listen();else say("Өгөгдлийн сан холбогдоогүй байна.");
+ }catch(err){say("Өгөгдлийн санд холбогдож чадсангүй.")}
+})();
+})();
+</script>
+</body>
+</html>
