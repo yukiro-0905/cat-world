@@ -25,8 +25,8 @@ button,select,input,textarea{font:inherit;color:var(--text)}
 .btn{background:var(--surface);border:2px solid var(--accent);border-radius:10px;padding:.45rem .8rem;cursor:pointer;min-height:44px}
 .btn.primary{background:var(--accent);color:var(--accent-text);font-weight:700}
 .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-text)}
-main{max-width:1050px;margin:auto;padding:1rem}
-.hero{text-align:center;padding:2.5rem 1rem;border:2px solid var(--border);border-radius:22px;background:var(--surface);margin-top:1rem}
+main{max-width:1050px;margin:auto;padding:1rem;touch-action:pan-y;position:relative;z-index:1}
+.hero{text-align:center;padding:2.5rem 1rem;border:2px dashed var(--border);border-radius:32px;background:linear-gradient(135deg,var(--surface),var(--bg));margin-top:1rem}
 .hero .big{font-size:4rem;line-height:1}
 h1{font-size:2.3rem;margin:.4rem 0}
 h2{font-size:1.7rem;margin:0 0 .6rem;color:var(--accent)}
@@ -34,7 +34,7 @@ h3{margin:.2rem 0}
 section{margin:2.2rem 0}
 .lead{color:var(--muted);max-width:60ch;margin:.4rem auto 1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.card{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:1rem}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:1rem}
 .card .em{font-size:2.2rem}
 .card p{margin:.3rem 0;color:var(--muted)}
 .tag{display:inline-block;border:1px solid var(--border);border-radius:99px;padding:0 .6rem;font-size:.85rem;margin-right:.3rem}
@@ -49,21 +49,16 @@ th,td{border:1px solid var(--border);padding:.5rem;text-align:left}
 .float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .float span{position:absolute;font-size:2.2rem;opacity:.45}
 :root[data-contrast="high"] .float{display:none}
-main,footer{position:relative;z-index:1}
-.card{border-radius:24px}
-.hero{background:linear-gradient(135deg,var(--surface),var(--bg));border-radius:32px;border-style:dashed}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);padding:2rem 1rem}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
-@media (prefers-reduced-motion:no-preference){.float span{animation:bob 5s ease-in-out infinite}.hero .big{display:inline-block;animation:bob 3s ease-in-out infinite}}
+@media (prefers-reduced-motion:no-preference){.float span{animation:bob 5s ease-in-out infinite}.hero .big{display:inline-block;animation:bob 3s ease-in-out infinite}.card{transition:transform .2s}.card:hover{transform:translateY(-3px)}}
 .slide{display:none}.slide.active{display:block}
-main{touch-action:pan-y}
 @keyframes inR{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
 @keyframes inL{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:no-preference){.slide.fromR{animation:inR .35s ease-out}.slide.fromL{animation:inL .35s ease-out}}
 .pager{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:1.5rem 0}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 nav a[aria-current="page"]{font-weight:800;color:var(--accent)}
-footer{text-align:center;color:var(--muted);padding:2rem 1rem}
-@media (prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-3px)}}
 </style>
 </head>
 <body>
@@ -76,15 +71,15 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem}
    <li><a href="#cafe">Муурын кафе</a></li><li><a href="#vet">Мал эмнэлэг</a></li><li><a href="#care">Арчилгаа</a></li><li><a href="#breeds">Үүлдэр</a></li><li><a href="#book">Цаг захиалга</a></li>
   </ul></nav>
   <div class="tools" role="group" aria-label="Хүртээмжийн тохиргоо">
-   <button class="btn" id="fMinus" aria-label="Үсгийг жижигрүүлэх">A−</button>
-   <button class="btn" id="fPlus" aria-label="Үсгийг томруулах">A+</button>
-   <button class="btn" id="hc" aria-pressed="false">Өндөр тодрол</button>
-   <button class="btn" id="tts" aria-pressed="false">🔊 Унших</button>
+   <button class="btn" id="fMinus" type="button" aria-label="Үсгийг жижигрүүлэх">A−</button>
+   <button class="btn" id="fPlus" type="button" aria-label="Үсгийг томруулах">A+</button>
+   <button class="btn" id="hc" type="button" aria-pressed="false">Өндөр тодрол</button>
+   <button class="btn" id="tts" type="button" aria-pressed="false">🔊 Унших</button>
   </div>
  </div>
 </header>
 <main id="main" tabindex="-1">
-<div id="top" class="hero slide">
+<div id="top" class="hero slide active">
  <div class="big" role="img" aria-label="Муурын нүүр">😺</div>
  <h1>Муур ертөнцөд тавтай морил</h1>
  <p class="lead">Муурын кафе, мал эмнэлэг, арчилгааны зөвлөгөө, дэлхийн алдартай үүлдрүүдийг нэг дороос танил.</p>
@@ -132,7 +127,7 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem}
 
 <section id="book" class="slide" aria-labelledby="bkH">
  <h2 id="bkH">📅 Цаг захиалга</h2>
- <p id="roleBox">Эрхийн төрөл: <span class="role" id="roleTag">Уншиж байна…</span></p>
+ <p id="roleBox">Горим: <span class="role" id="roleTag">Локал (GitHub Pages)</span></p>
  <form id="bookForm" aria-describedby="status">
   <div><label for="name">Нэр</label><input id="name" required autocomplete="name"></div>
   <div><label for="kind">Үйлчилгээ</label>
@@ -144,106 +139,165 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem}
  <p class="msg" id="status" role="status" aria-live="polite"></p>
  <h3 id="listH">Захиалгууд</h3>
  <div class="scroll"><table aria-labelledby="listH"><thead><tr><th scope="col">Нэр</th><th scope="col">Үйлчилгээ</th><th scope="col">Огноо</th><th scope="col">Тэмдэглэл</th><th scope="col" id="actH">Үйлдэл</th></tr></thead><tbody id="rows"></tbody></table></div>
- <p><small>Админ нь бүх захиалгыг харж устгана. Энгийн хэрэглэгч зөвхөн өөрийн захиалгыг харна.</small></p>
 </section>
+
 <div class="pager" role="group" aria-label="Слайд солих">
- <button class="btn" id="prev">← Өмнөх</button>
+ <button class="btn" type="button" id="prev">← Өмнөх</button>
  <span id="pgInfo" aria-live="polite">1 / 6</span><span class="tag">Шудрах эсвэл ← → товч</span>
- <button class="btn primary" id="next">Дараах →</button>
+ <button class="btn primary" type="button" id="next">Дараах →</button>
 </div>
 </main>
 <footer>© Муур ертөнц · Сургалтын төсөл</footer>
 
 <script>
 (function(){
-var root=document.documentElement;
-function $(i){return document.getElementById(i)}
+var root = document.documentElement;
+function $(i){ return document.getElementById(i); }
+
 // Slides
-var ids=["top","cafe","vet","care","breeds","book"],cur=0,first=true;
-function show(){var i=ids.indexOf(location.hash.slice(1));if(i<0)i=0;var dir=i>cur?"fromR":"fromL";cur=i;
- ids.forEach(function(x,j){var el=$(x);el.classList.remove("fromR","fromL");el.classList.toggle("active",j===i);if(j===i&&!first)el.classList.add(dir)});
- document.querySelectorAll("nav a").forEach(function(a){if(a.getAttribute("href")==="#"+ids[i])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- $("pgInfo").textContent=(i+1)+" / "+ids.length;
- $("prev").disabled=i===0;$("next").disabled=i===ids.length-1;
- window.scrollTo(0,0);if(!first)$("main").focus({preventScroll:true});first=false}
-$("prev").onclick=function(){if(cur>0)location.hash=ids[cur-1]};
-$("next").onclick=function(){if(cur<ids.length-1)location.hash=ids[cur+1]};
-window.addEventListener("hashchange",show);
+var ids = ["top","cafe","vet","care","breeds","book"];
+var cur = 0, first = true;
+function show(){
+  var hash = location.hash ? location.hash.slice(1) : "";
+  var i = ids.indexOf(hash);
+  if(i < 0) i = 0;
+  var dir = i > cur ? "fromR" : "fromL";
+  cur = i;
+  ids.forEach(function(x, j){
+    var el = $(x);
+    if(!el) return;
+    el.classList.remove("fromR","fromL");
+    el.classList.toggle("active", j === i);
+    if(j === i && !first) el.classList.add(dir);
+  });
+  document.querySelectorAll("nav a").forEach(function(a){
+    if(a.getAttribute("href") === "#" + ids[i]) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  $("pgInfo").textContent = (i + 1) + " / " + ids.length;
+  $("prev").disabled = (i === 0);
+  $("next").disabled = (i === ids.length - 1);
+  if(!first){ window.scrollTo(0, 0); $("main").focus({preventScroll:true}); }
+  first = false;
+}
+$("prev").onclick = function(){ if(cur > 0) location.hash = ids[cur - 1]; };
+$("next").onclick = function(){ if(cur < ids.length - 1) location.hash = ids[cur + 1]; };
+window.addEventListener("hashchange", show);
+
 // Swipe / drag / arrow keys
-var sx=0,sy=0,down=false;
-function skip(t){return t.closest&&t.closest("input,textarea,select,button,a,.scroll")}
-function go(d){var n=cur+d;if(n>=0&&n<ids.length)location.hash=ids[n]}
-$("main").addEventListener("pointerdown",function(e){if(skip(e.target))return;sx=e.clientX;sy=e.clientY;down=true});
-document.addEventListener("pointercancel",function(){down=false});
-document.addEventListener("pointerup",function(e){if(!down)return;down=false;
- var dx=e.clientX-sx,dy=e.clientY-sy,th=e.pointerType==="mouse"?120:60;
- if(Math.abs(dx)>th&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)});
-document.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("input,textarea,select"))return;
- if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
-show();
-// Breeds
-var breeds=[["Сиам","Тайланд","Дугуй цэнхэр нүд, чанга дуугаралт, хүнтэй сайн дасдаг."],["Перс","Иран","Урт зөөлөн ноос, хавтгай царай, тайван зан."],["Мэйн кун","АНУ","Томоохон биетэй, чихэндээ сойз шиг үстэй, найрсаг."],["Бенгал","АНУ","Ирвэс шиг цэгтэй ноос, эрч хүчтэй, хөгжилтэй."],["Сфинкс","Канад","Ноосгүй, дулаан дуртай, хүнд наалддаг."],["Британ богино ноост","Их Британи","Бүдүүн хөнгөн хацар, зөөлөн ноос, тайван."],["Рагдолл","АНУ","Тайван, тэврүүлэхийг тэвчдэг, цэнхэр нүдтэй."],["Скоттиш фолд","Шотланд","Нугалсан жижиг чих, эелдэг зантай."]];
-var bg=$("breedGrid");
-breeds.forEach(function(b){var a=document.createElement("article");a.className="card";
- var e=document.createElement("div");e.className="em";e.setAttribute("aria-hidden","true");e.textContent="🐈";
- var h=document.createElement("h3");h.textContent=b[0];
- var t=document.createElement("span");t.className="tag";t.textContent=b[1];
- var p=document.createElement("p");p.textContent=b[2];
- a.append(e,h,t,p);bg.appendChild(a)});
-// Accessibility tools
-var fs=1;
-$("fPlus").onclick=function(){fs=Math.min(1.6,fs+.15);root.style.setProperty("--fs",fs)};
-$("fMinus").onclick=function(){fs=Math.max(.85,fs-.15);root.style.setProperty("--fs",fs)};
-$("hc").onclick=function(){var on=root.getAttribute("data-contrast")!=="high";
- if(on)root.setAttribute("data-contrast","high");else root.removeAttribute("data-contrast");
- this.setAttribute("aria-pressed",on)};
-$("tts").onclick=function(){var s=window.speechSynthesis;if(!s)return;
- if(s.speaking){s.cancel();this.setAttribute("aria-pressed","false");return}
- var u=new SpeechSynthesisUtterance($("main").innerText.slice(0,4000));u.lang="mn-MN";
- var b=this;u.onend=function(){b.setAttribute("aria-pressed","false")};
- b.setAttribute("aria-pressed","true");s.speak(u)};
-// Database + roles
-var db=null,uid=null,isAdmin=false,unsub=null;
-var st=$("status"),rows=$("rows");
-function say(t){st.textContent=t}
-function render(docs){
- rows.textContent="";
- if(!docs.length){var r=rows.insertRow(),c=r.insertCell();c.colSpan=5;c.textContent="Захиалга алга.";return}
- docs.forEach(function(d){var v=d.data(),r=rows.insertRow();
-  [v.name,v.kind,v.when,v.note||""].forEach(function(x){r.insertCell().textContent=x});
-  var c=r.insertCell();
-  if(isAdmin){var b=document.createElement("button");b.className="btn";b.textContent="Устгах";
-   b.setAttribute("aria-label",v.name+" захиалгыг устгах");
-   b.onclick=function(){db.doc("bookings/"+d.id).delete().then(function(){say("Устгагдлаа.")},function(){say("Устгаж чадсангүй.")})};
-   c.appendChild(b)}else c.textContent="—"});
-}
-function listen(){
- if(unsub)unsub();
- var q=db.collection("bookings");
- if(!isAdmin)q=q.where("uid","==",uid);
- $("actH").hidden=!isAdmin&&false;
- var timer=setTimeout(function(){say("Өгөгдлийн сан удаан хариулж байна…")},10000);
- unsub=q.onSnapshot(function(s){clearTimeout(timer);render(s.docs)},function(){clearTimeout(timer);say("Өгөгдөл унших алдаа гарлаа.")});
-}
-$("bookForm").addEventListener("submit",function(e){
- e.preventDefault();
- if(!db){say("Өгөгдлийн сан холбогдоогүй байна. Claude-ийн хуудсаар нэвтэрч орно уу.");return}
- var rec={uid:uid,name:$("name").value.trim(),kind:$("kind").value,when:$("when").value,note:$("note").value.trim(),ts:Date.now()};
- $("send").disabled=true;
- db.collection("bookings").add(rec).then(function(){say("Захиалга амжилттай хадгалагдлаа. Баярлалаа!");$("note").value=""},
-  function(){say("Хадгалж чадсангүй. Таны эрх захиалга бичих боломжгүй байж магадгүй.")})
- .then(function(){$("send").disabled=false});
+var sx = 0, sy = 0, down = false;
+function skip(t){ return t && t.closest && t.closest("input,textarea,select,button,a,.scroll"); }
+function go(d){ var n = cur + d; if(n >= 0 && n < ids.length) location.hash = ids[n]; }
+$("main").addEventListener("pointerdown", function(e){
+  if(skip(e.target)) return;
+  sx = e.clientX; sy = e.clientY; down = true;
 });
-(async function init(){
- $("roleTag").textContent="Зочин (USER 2)";
- render([]);
- try{
-  var user=await claude.use("user");db=await claude.use("db");
-  if(user){uid=await user.id();isAdmin=await user.canEdit()}
-  $("roleTag").textContent=isAdmin?"Админ (USER 1)":"Хэрэглэгч (USER 2)";
-  if(db&&uid)listen();else say("Өгөгдлийн сан холбогдоогүй байна.");
- }catch(err){say("Өгөгдлийн санд холбогдож чадсангүй.")}
-})();
+document.addEventListener("pointercancel", function(){ down = false; });
+document.addEventListener("pointerup", function(e){
+  if(!down) return; down = false;
+  var dx = e.clientX - sx, dy = e.clientY - sy;
+  var th = e.pointerType === "mouse" ? 120 : 60;
+  if(Math.abs(dx) > th && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+});
+document.addEventListener("keydown", function(e){
+  if(e.target && e.target.closest && e.target.closest("input,textarea,select")) return;
+  if(e.key === "ArrowRight") go(1);
+  else if(e.key === "ArrowLeft") go(-1);
+});
+show();
+
+// Breeds
+var breeds = [
+  ["Сиам","Тайланд","Дугуй цэнхэр нүд, чанга дуугаралт, хүнтэй сайн дасдаг."],
+  ["Перс","Иран","Урт зөөлөн ноос, хавтгай царай, тайван зан."],
+  ["Мэйн кун","АНУ","Томоохон биетэй, чихэндээ сойз шиг үстэй, найрсаг."],
+  ["Бенгал","АНУ","Ирвэс шиг цэгтэй ноос, эрч хүчтэй, хөгжилтэй."],
+  ["Сфинкс","Канад","Ноосгүй, дулаан дуртай, хүнд наалддаг."],
+  ["Британ богино ноост","Их Британи","Бүдүүн хөнгөн хацар, зөөлөн ноос, тайван."],
+  ["Рагдолл","АНУ","Тайван, тэврүүлэхийг тэвчдэг, цэнхэр нүдтэй."],
+  ["Скоттиш фолд","Шотланд","Нугалсан жижиг чих, эелдэг зантай."]
+];
+var bg = $("breedGrid");
+breeds.forEach(function(b){
+  var a = document.createElement("article"); a.className = "card";
+  var e = document.createElement("div"); e.className = "em"; e.setAttribute("aria-hidden","true"); e.textContent = "🐈";
+  var h = document.createElement("h3"); h.textContent = b[0];
+  var t = document.createElement("span"); t.className = "tag"; t.textContent = b[1];
+  var p = document.createElement("p"); p.textContent = b[2];
+  a.append(e, h, t, p);
+  bg.appendChild(a);
+});
+
+// Accessibility tools
+var fs = 1;
+$("fPlus").onclick = function(){ fs = Math.min(1.6, fs + 0.15); root.style.setProperty("--fs", fs); };
+$("fMinus").onclick = function(){ fs = Math.max(0.85, fs - 0.15); root.style.setProperty("--fs", fs); };
+$("hc").onclick = function(){
+  var on = root.getAttribute("data-contrast") !== "high";
+  if(on) root.setAttribute("data-contrast", "high");
+  else root.removeAttribute("data-contrast");
+  this.setAttribute("aria-pressed", String(on));
+};
+$("tts").onclick = function(){
+  var s = window.speechSynthesis;
+  if(!s) return;
+  if(s.speaking){ s.cancel(); this.setAttribute("aria-pressed","false"); return; }
+  var u = new SpeechSynthesisUtterance($("main").innerText.slice(0, 4000));
+  u.lang = "mn-MN";
+  var b = this;
+  u.onend = function(){ b.setAttribute("aria-pressed","false"); };
+  b.setAttribute("aria-pressed","true");
+  s.speak(u);
+};
+
+// LocalStorage bookings
+var STORAGE_KEY = "cat_world_bookings";
+var st = $("status"), rows = $("rows");
+function say(t){ st.textContent = t; }
+function loadBookings(){
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch(e){ return []; }
+}
+function saveBookings(list){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch(e){}
+}
+function render(docs){
+  rows.textContent = "";
+  if(!docs.length){
+    var r = rows.insertRow(), c = r.insertCell();
+    c.colSpan = 5; c.textContent = "Захиалга алга."; return;
+  }
+  docs.forEach(function(v){
+    var r = rows.insertRow();
+    [v.name, v.kind, v.when, v.note || ""].forEach(function(x){
+      r.insertCell().textContent = x;
+    });
+    var c = r.insertCell();
+    var b = document.createElement("button");
+    b.className = "btn"; b.type = "button"; b.textContent = "Устгах";
+    b.setAttribute("aria-label", v.name + " захиалгыг устгах");
+    b.onclick = function(){
+      var updated = loadBookings().filter(function(item){ return item.id !== v.id; });
+      saveBookings(updated); render(updated); say("Устгагдлаа.");
+    };
+    c.appendChild(b);
+  });
+}
+$("bookForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var list = loadBookings();
+  list.push({
+    id: Date.now().toString(),
+    name: $("name").value.trim(),
+    kind: $("kind").value,
+    when: $("when").value,
+    note: $("note").value.trim()
+  });
+  saveBookings(list); render(list);
+  say("Захиалга амжилттай хадгалагдлаа. Баярлалаа!");
+  $("note").value = "";
+});
+render(loadBookings());
 })();
 </script>
 </body>
