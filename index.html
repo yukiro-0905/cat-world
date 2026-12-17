@@ -38,6 +38,8 @@ section{margin:2.2rem 0}
 .card .em{font-size:2.2rem}
 .card p{margin:.3rem 0;color:var(--muted)}
 .tag{display:inline-block;border:1px solid var(--border);border-radius:99px;padding:0 .6rem;font-size:.85rem;margin-right:.3rem}
+.video-box{position:relative;width:100%;aspect-ratio:16 / 9;border-radius:20px;overflow:hidden;border:2px solid var(--border);background:var(--surface)}
+.video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 form{display:grid;gap:.8rem;max-width:560px}
 label{font-weight:600;display:block;margin-bottom:.2rem}
 input,select,textarea{width:100%;padding:.6rem;border:2px solid var(--border);border-radius:10px;background:var(--surface);min-height:44px}
@@ -68,7 +70,7 @@ nav a[aria-current="page"]{font-weight:800;color:var(--accent)}
  <div class="bar">
   <a class="brand" href="#top">🐱 Муур ертөнц</a>
   <nav aria-label="Үндсэн цэс"><ul>
-   <li><a href="#cafe">Муурын кафе</a></li><li><a href="#vet">Мал эмнэлэг</a></li><li><a href="#care">Арчилгаа</a></li><li><a href="#breeds">Үүлдэр</a></li><li><a href="#book">Цаг захиалга</a></li>
+   <li><a href="#cafe">Муурын кафе</a></li><li><a href="#vet">Мал эмнэлэг</a></li><li><a href="#care">Арчилгаа</a></li><li><a href="#breeds">Үүлдэр</a></li><li><a href="#video">Видео</a></li><li><a href="#book">Цаг захиалга</a></li>
   </ul></nav>
   <div class="tools" role="group" aria-label="Хүртээмжийн тохиргоо">
    <button class="btn" id="fMinus" type="button" aria-label="Үсгийг жижигрүүлэх">A−</button>
@@ -82,7 +84,7 @@ nav a[aria-current="page"]{font-weight:800;color:var(--accent)}
 <div id="top" class="hero slide active">
  <div class="big" role="img" aria-label="Муурын нүүр">😺</div>
  <h1>Муур ертөнцөд тавтай морил</h1>
- <p class="lead">Муурын кафе, мал эмнэлэг, арчилгааны зөвлөгөө, дэлхийн алдартай үүлдрүүдийг нэг дороос танил.</p>
+ <p class="lead">Муурын кафе, мал эмнэлэг, арчилгааны зөвлөгөө, дэлхийн алдартай үүлдрүүд болон видеог нэг дороос үзээрэй.</p>
  <a class="btn primary" href="#book" style="text-decoration:none;display:inline-block;padding-top:.6rem">Цаг захиалах</a>
 </div>
 
@@ -125,6 +127,14 @@ nav a[aria-current="page"]{font-weight:800;color:var(--accent)}
  <div class="grid" id="breedGrid"></div>
 </section>
 
+<section id="video" class="slide" aria-labelledby="vidH">
+ <h2 id="vidH">🎬 Муурын видео</h2>
+ <p>Хуудас доторх тоглуулагчаар хөгжилтэй, хөөрхөн муурнуудын бичлэгийг шууд үзээрэй.</p>
+ <div class="video-box">
+  <iframe src="https://www.youtube.com/embed/paWE-GvDO1c" title="20 Minutes Of The Funniest Cats On The Internet" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+ </div>
+</section>
+
 <section id="book" class="slide" aria-labelledby="bkH">
  <h2 id="bkH">📅 Цаг захиалга</h2>
  <p id="roleBox">Горим: <span class="role" id="roleTag">Локал (GitHub Pages)</span></p>
@@ -143,7 +153,7 @@ nav a[aria-current="page"]{font-weight:800;color:var(--accent)}
 
 <div class="pager" role="group" aria-label="Слайд солих">
  <button class="btn" type="button" id="prev">← Өмнөх</button>
- <span id="pgInfo" aria-live="polite">1 / 6</span><span class="tag">Шудрах эсвэл ← → товч</span>
+ <span id="pgInfo" aria-live="polite">1 / 7</span><span class="tag">Шудрах эсвэл ← → товч</span>
  <button class="btn primary" type="button" id="next">Дараах →</button>
 </div>
 </main>
@@ -155,7 +165,7 @@ var root = document.documentElement;
 function $(i){ return document.getElementById(i); }
 
 // Slides
-var ids = ["top","cafe","vet","care","breeds","book"];
+var ids = ["top","cafe","vet","care","breeds","video","book"];
 var cur = 0, first = true;
 function show(){
   var hash = location.hash ? location.hash.slice(1) : "";
@@ -186,7 +196,7 @@ window.addEventListener("hashchange", show);
 
 // Swipe / drag / arrow keys
 var sx = 0, sy = 0, down = false;
-function skip(t){ return t && t.closest && t.closest("input,textarea,select,button,a,.scroll"); }
+function skip(t){ return t && t.closest && t.closest("input,textarea,select,button,a,.scroll,iframe"); }
 function go(d){ var n = cur + d; if(n >= 0 && n < ids.length) location.hash = ids[n]; }
 $("main").addEventListener("pointerdown", function(e){
   if(skip(e.target)) return;
